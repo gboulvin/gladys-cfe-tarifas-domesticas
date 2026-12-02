@@ -3,177 +3,597 @@
   "type": "device",
   "name": "CFE (tarifas domésticas)",
   "description": {
-    "en": "Tarifs CFE par région et saison à paliers ; bascule en tarif DAC selon la moyenne glissante sur 12…",
-    "fr": "Intégration CFE (tarifas domésticas) pour Gladys Assistant.",
-    "de": "CFE (tarifas domésticas)-Integration für Gladys Assistant.",
-    "es": "Integración de CFE (tarifas domésticas) para Gladys Assistant."
+    "en": "CFE tiered domestic tariffs by region and season, with automatic DAC switch.",
+    "fr": "Tarifs domestiques CFE à paliers par région et saison, avec bascule DAC automatique.",
+    "de": "CFE-Haushaltstarife mit Stufen je Region und Saison, mit automatischem DAC-Wechsel.",
+    "es": "Tarifas domésticas CFE por nivel, región y temporada, con cambio automático a DAC."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-cfe-tarifas-domesticas:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-cfe-tarifas-domesticas/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Pick your CFE tariff (the letter printed on your bill) and check the prices: the integration computes everything locally, no account needed.",
+        "fr": "Choisissez votre tarif CFE (la lettre inscrite sur votre facture) et vérifiez les prix : tout est calculé localement, sans compte.",
+        "de": "Wählen Sie Ihren CFE-Tarif (der Buchstabe auf Ihrer Rechnung) und prüfen Sie die Preise: alles wird lokal berechnet, ohne Konto.",
+        "es": "Elija su tarifa CFE (la letra impresa en su recibo) y revise los precios: todo se calcula localmente, sin cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx",
+          "label": {
+            "en": "CFE domestic tariffs",
+            "fr": "Tarifs domestiques CFE",
+            "de": "CFE-Haushaltstarife",
+            "es": "Tarifas domésticas CFE"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "tariff",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Tariff",
+        "fr": "Tarif",
+        "de": "Tarif",
+        "es": "Tarifa"
+      },
+      "description": {
+        "en": "Domestic tariff of your region: 1 (temperate) to 1F (very hot).",
+        "fr": "Tarif domestique de votre région : 1 (tempéré) à 1F (très chaud).",
+        "de": "Haushaltstarif Ihrer Region: 1 (gemäßigt) bis 1F (sehr heiß).",
+        "es": "Tarifa doméstica de su región: 1 (templada) a 1F (muy cálida)."
+      },
+      "required": true,
+      "default": "1C",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "1",
+          "label": {
+            "en": "Tariff 1",
+            "fr": "Tarif 1",
+            "de": "Tarif 1",
+            "es": "Tarifa 1"
+          }
+        },
+        {
+          "value": "1A",
+          "label": {
+            "en": "Tariff 1A",
+            "fr": "Tarif 1A",
+            "de": "Tarif 1A",
+            "es": "Tarifa 1A"
+          }
+        },
+        {
+          "value": "1B",
+          "label": {
+            "en": "Tariff 1B",
+            "fr": "Tarif 1B",
+            "de": "Tarif 1B",
+            "es": "Tarifa 1B"
+          }
+        },
+        {
+          "value": "1C",
+          "label": {
+            "en": "Tariff 1C",
+            "fr": "Tarif 1C",
+            "de": "Tarif 1C",
+            "es": "Tarifa 1C"
+          }
+        },
+        {
+          "value": "1D",
+          "label": {
+            "en": "Tariff 1D",
+            "fr": "Tarif 1D",
+            "de": "Tarif 1D",
+            "es": "Tarifa 1D"
+          }
+        },
+        {
+          "value": "1E",
+          "label": {
+            "en": "Tariff 1E",
+            "fr": "Tarif 1E",
+            "de": "Tarif 1E",
+            "es": "Tarifa 1E"
+          }
+        },
+        {
+          "value": "1F",
+          "label": {
+            "en": "Tariff 1F",
+            "fr": "Tarif 1F",
+            "de": "Tarif 1F",
+            "es": "Tarifa 1F"
+          }
+        }
       ]
+    },
+    {
+      "key": "dac_enabled",
+      "type": "boolean",
+      "label": {
+        "en": "Switch to DAC automatically",
+        "fr": "Basculer en DAC automatiquement",
+        "de": "Automatisch auf DAC wechseln",
+        "es": "Cambiar a DAC automáticamente"
+      },
+      "description": {
+        "en": "Apply the DAC tariff when the average of the last 12 months exceeds the limit of your tariff.",
+        "fr": "Applique le tarif DAC quand la moyenne des 12 derniers mois dépasse la limite de votre tarif.",
+        "de": "Wendet den DAC-Tarif an, wenn der Durchschnitt der letzten 12 Monate die Grenze Ihres Tarifs überschreitet.",
+        "es": "Aplica la tarifa DAC cuando el promedio de los últimos 12 meses supera el límite de su tarifa."
+      },
+      "required": false,
+      "default": true
+    },
+    {
+      "key": "price_basic",
+      "type": "number",
+      "label": {
+        "en": "Basic tier price",
+        "fr": "Prix du palier de base",
+        "de": "Preis Basisstufe",
+        "es": "Precio nivel básico"
+      },
+      "description": {
+        "en": "Price in MXN per kWh, excluding fixed charges and taxes. CFE updates it monthly.",
+        "fr": "Prix en MXN par kWh, hors frais fixes et taxes. La CFE le met à jour chaque mois.",
+        "de": "Preis in MXN pro kWh, ohne Fixkosten und Steuern. Die CFE aktualisiert ihn monatlich.",
+        "es": "Precio en MXN por kWh, sin cargos fijos ni impuestos. La CFE lo actualiza cada mes."
+      },
+      "placeholder": {
+        "en": "e.g. 1.08",
+        "fr": "ex. 1.08",
+        "de": "z. B. 1.08",
+        "es": "p. ej. 1.08"
+      },
+      "required": false,
+      "default": 1.08,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "price_intermediate",
+      "type": "number",
+      "label": {
+        "en": "Intermediate tier price",
+        "fr": "Prix du palier intermédiaire",
+        "de": "Preis Mittelstufe",
+        "es": "Precio nivel intermedio"
+      },
+      "description": {
+        "en": "Price in MXN per kWh, excluding fixed charges and taxes. CFE updates it monthly.",
+        "fr": "Prix en MXN par kWh, hors frais fixes et taxes. La CFE le met à jour chaque mois.",
+        "de": "Preis in MXN pro kWh, ohne Fixkosten und Steuern. Die CFE aktualisiert ihn monatlich.",
+        "es": "Precio en MXN por kWh, sin cargos fijos ni impuestos. La CFE lo actualiza cada mes."
+      },
+      "placeholder": {
+        "en": "e.g. 1.31",
+        "fr": "ex. 1.31",
+        "de": "z. B. 1.31",
+        "es": "p. ej. 1.31"
+      },
+      "required": false,
+      "default": 1.31,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "price_excess",
+      "type": "number",
+      "label": {
+        "en": "Excess tier price",
+        "fr": "Prix du palier excédent",
+        "de": "Preis Überschussstufe",
+        "es": "Precio nivel excedente"
+      },
+      "description": {
+        "en": "Price in MXN per kWh, excluding fixed charges and taxes. CFE updates it monthly.",
+        "fr": "Prix en MXN par kWh, hors frais fixes et taxes. La CFE le met à jour chaque mois.",
+        "de": "Preis in MXN pro kWh, ohne Fixkosten und Steuern. Die CFE aktualisiert ihn monatlich.",
+        "es": "Precio en MXN por kWh, sin cargos fijos ni impuestos. La CFE lo actualiza cada mes."
+      },
+      "placeholder": {
+        "en": "e.g. 3.84",
+        "fr": "ex. 3.84",
+        "de": "z. B. 3.84",
+        "es": "p. ej. 3.84"
+      },
+      "required": false,
+      "default": 3.84,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "price_dac",
+      "type": "number",
+      "label": {
+        "en": "DAC price",
+        "fr": "Prix DAC",
+        "de": "DAC-Preis",
+        "es": "Precio DAC"
+      },
+      "description": {
+        "en": "Price in MXN per kWh, excluding fixed charges and taxes. CFE updates it monthly.",
+        "fr": "Prix en MXN par kWh, hors frais fixes et taxes. La CFE le met à jour chaque mois.",
+        "de": "Preis in MXN pro kWh, ohne Fixkosten und Steuern. Die CFE aktualisiert ihn monatlich.",
+        "es": "Precio en MXN por kWh, sin cargos fijos ni impuestos. La CFE lo actualiza cada mes."
+      },
+      "placeholder": {
+        "en": "e.g. 5.6",
+        "fr": "ex. 5.6",
+        "de": "z. B. 5.6",
+        "es": "p. ej. 5.6"
+      },
+      "required": false,
+      "default": 5.6,
+      "min": 0,
+      "max": 100
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the tariff device is refreshed, in seconds (one minute minimum).",
+        "fr": "Fréquence de mise à jour de l'appareil tarif, en secondes (une minute minimum).",
+        "de": "Wie oft das Tarifgerät aktualisiert wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de actualización del dispositivo de tarifa, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
       "max": 3600
     }
   ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tariff_tier_changed",
+      "label": {
+        "en": "Tariff tier changed",
+        "fr": "Palier tarifaire changé",
+        "de": "Tarifstufe gewechselt",
+        "es": "Nivel tarifario cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The month's consumption moved into another tier (basic, intermediate, excess, DAC).",
+        "fr": "La consommation du mois est passée dans un autre palier (base, intermédiaire, excédent, DAC).",
+        "de": "Der Monatsverbrauch ist in eine andere Stufe gewechselt (Basis, Mittel, Überschuss, DAC).",
+        "es": "El consumo del mes pasó a otro nivel (básico, intermedio, excedente, DAC)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Tariff device",
+            "fr": "Appareil tarif",
+            "de": "Tarifgerät",
+            "es": "Dispositivo de tarifa"
+          }
         },
         {
-          "key": "target",
+          "key": "tier",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New tier",
+            "fr": "Nouveau palier",
+            "de": "Neue Stufe",
+            "es": "Nuevo nivel"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "basic",
+              "label": {
+                "en": "Basic",
+                "fr": "Base",
+                "de": "Basis",
+                "es": "Básico"
+              }
+            },
+            {
+              "value": "intermediate",
+              "label": {
+                "en": "Intermediate",
+                "fr": "Intermédiaire",
+                "de": "Mittel",
+                "es": "Intermedio"
+              }
+            },
+            {
+              "value": "excess",
+              "label": {
+                "en": "Excess",
+                "fr": "Excédent",
+                "de": "Überschuss",
+                "es": "Excedente"
+              }
+            },
+            {
+              "value": "dac",
+              "label": {
+                "en": "DAC",
+                "fr": "DAC",
+                "de": "DAC",
+                "es": "DAC"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "tier",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New tier",
+            "fr": "Nouveau palier",
+            "de": "Neue Stufe",
+            "es": "Nuevo nivel"
+          }
+        },
+        {
+          "key": "previous_tier",
+          "type": "string",
+          "label": {
+            "en": "Previous tier",
+            "fr": "Palier précédent",
+            "de": "Vorherige Stufe",
+            "es": "Nivel anterior"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price per kWh",
+            "fr": "Prix par kWh",
+            "de": "Preis pro kWh",
+            "es": "Precio por kWh"
+          }
+        },
+        {
+          "key": "tariff",
+          "type": "string",
+          "label": {
+            "en": "Tariff",
+            "fr": "Tarif",
+            "de": "Tarif",
+            "es": "Tarifa"
+          }
+        },
+        {
+          "key": "season",
+          "type": "string",
+          "label": {
+            "en": "Season",
+            "fr": "Saison",
+            "de": "Saison",
+            "es": "Temporada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "dac_status_changed",
+      "label": {
+        "en": "DAC status changed",
+        "fr": "Statut DAC changé",
+        "de": "DAC-Status gewechselt",
+        "es": "Estado DAC cambiado"
+      },
+      "description": {
+        "en": "The home switched to, or left, the DAC tariff.",
+        "fr": "Le foyer est passé au tarif DAC, ou en est sorti.",
+        "de": "Der Haushalt ist in den DAC-Tarif gewechselt oder daraus ausgetreten.",
+        "es": "El hogar pasó a la tarifa DAC o salió de ella."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Tariff device",
+            "fr": "Appareil tarif",
+            "de": "Tarifgerät",
+            "es": "Dispositivo de tarifa"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "active",
+          "type": "boolean",
+          "label": {
+            "en": "DAC active",
+            "fr": "DAC actif",
+            "de": "DAC aktiv",
+            "es": "DAC activo"
+          }
+        },
+        {
+          "key": "average_kwh",
+          "type": "number",
+          "label": {
+            "en": "12-month average (kWh)",
+            "fr": "Moyenne 12 mois (kWh)",
+            "de": "12-Monats-Schnitt (kWh)",
+            "es": "Promedio 12 meses (kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "get_current_tariff",
+      "label": {
+        "en": "Read the current tariff",
+        "fr": "Lire le tarif en cours",
+        "de": "Aktuellen Tarif lesen",
+        "es": "Leer la tarifa actual"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Returns the tier, the price per kWh and the DAC status.",
+        "fr": "Renvoie le palier, le prix par kWh et le statut DAC.",
+        "de": "Liefert Stufe, Preis pro kWh und DAC-Status.",
+        "es": "Devuelve el nivel, el precio por kWh y el estado DAC."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "tariff",
+          "type": "string",
+          "label": {
+            "en": "Tariff",
+            "fr": "Tarif",
+            "de": "Tarif",
+            "es": "Tarifa"
+          }
+        },
+        {
+          "key": "tier",
+          "type": "string",
+          "label": {
+            "en": "Tier",
+            "fr": "Palier",
+            "de": "Stufe",
+            "es": "Nivel"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price per kWh",
+            "fr": "Prix par kWh",
+            "de": "Preis pro kWh",
+            "es": "Precio por kWh"
+          }
+        },
+        {
+          "key": "dac",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "DAC active",
+            "fr": "DAC actif",
+            "de": "DAC aktiv",
+            "es": "DAC activo"
+          }
+        },
+        {
+          "key": "month_kwh",
+          "type": "number",
+          "label": {
+            "en": "Month consumption (kWh)",
+            "fr": "Consommation du mois (kWh)",
+            "de": "Monatsverbrauch (kWh)",
+            "es": "Consumo del mes (kWh)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "recalculate_costs",
+      "label": {
+        "en": "Recalculate the costs",
+        "fr": "Recalculer les coûts",
+        "de": "Kosten neu berechnen",
+        "es": "Recalcular los costos"
+      },
+      "description": {
+        "en": "Asks Gladys to recompute the recent costs, e.g. after a price change.",
+        "fr": "Demande à Gladys de recalculer les coûts récents, par ex. après un changement de prix.",
+        "de": "Bittet Gladys, die jüngsten Kosten neu zu berechnen, z. B. nach einer Preisänderung.",
+        "es": "Pide a Gladys recalcular los costos recientes, p. ej. tras cambiar un precio."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "requested",
+          "type": "boolean",
+          "label": {
+            "en": "Requested",
+            "fr": "Demandé",
+            "de": "Angefordert",
+            "es": "Solicitado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "cfe_status",
+      "label": {
+        "en": "CFE tariff",
+        "fr": "Tarif CFE",
+        "de": "CFE-Tarif",
+        "es": "Tarifa CFE"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Price per kWh, tier, month consumption and 12-month average.",
+        "fr": "Prix par kWh, palier, consommation du mois et moyenne sur 12 mois.",
+        "de": "Preis pro kWh, Stufe, Monatsverbrauch und 12-Monats-Schnitt.",
+        "es": "Precio por kWh, nivel, consumo del mes y promedio de 12 meses."
+      },
+      "icon": "zap",
       "action_timeout_seconds": 15
     }
-  ]
+  ],
+  "countries": ["MX"],
+  "energy_contracts": {
+    "templates": [
+      {
+        "key": "cfe-domestic",
+        "name": {
+          "en": "CFE domestic tariff (tiers and DAC)",
+          "fr": "Tarif domestique CFE (paliers et DAC)",
+          "de": "CFE-Haushaltstarif (Stufen und DAC)",
+          "es": "Tarifa doméstica CFE (niveles y DAC)"
+        },
+        "country": "MX",
+        "currency": "MXN",
+        "timezone": "America/Mexico_City",
+        "pricing_mode": "delegated",
+        "version": "1",
+        "inputs": [
+          {
+            "key": "tariff",
+            "type": "select",
+            "options": ["1", "1A", "1B", "1C", "1D", "1E", "1F"]
+          },
+          {
+            "key": "avg_12m_kwh",
+            "type": "number",
+            "unit": "kWh"
+          }
+        ]
+      }
+    ]
+  }
 }

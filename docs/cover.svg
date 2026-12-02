@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#00693e"/>
+  <rect y="400" width="800" height="134" fill="#005232"/>
+  <!-- tiered bars: basic, intermediate, excess, DAC -->
+  <rect x="80" y="250" width="90" height="120" rx="8" fill="#7bc67b"/>
+  <rect x="190" y="210" width="90" height="160" rx="8" fill="#f2d04a"/>
+  <rect x="300" y="150" width="90" height="220" rx="8" fill="#e8833a"/>
+  <rect x="410" y="80" width="90" height="290" rx="8" fill="#d6403a"/>
+  <text x="125" y="395" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="235" y="395" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="345" y="395" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="455" y="395" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle">DAC</text>
+  <!-- lightning bolt -->
+  <polygon points="650,70 570,210 625,210 595,320 710,170 650,170" fill="#ffffff"/>
+  <text x="80" y="465" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff">CFE</text>
+  <text x="80" y="505" font-family="Arial, sans-serif" font-size="28" fill="#cfe9d8">tarifas domésticas</text>
+</svg>

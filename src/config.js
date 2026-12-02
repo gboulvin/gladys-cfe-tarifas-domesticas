@@ -1,45 +1,53 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// the manifest and delivered by the SDK (`getConfig`, `onConfigUpdated`).
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+import { normalizeTariff } from './tariffs.js';
+
+// Defaults: they MUST stay consistent with the `default` values of the
+// manifest `config_schema`. Prices are MXN per kWh, indicative: CFE updates
+// them every month, the user adjusts them.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  tariff: '1C',
+  price_basic: 1.08,
+  price_intermediate: 1.31,
+  price_excess: 3.84,
+  price_dac: 5.6,
+  dac_enabled: true,
+  // Seconds between two refreshes of the tariff device (Gladys polls at most
+  // once a minute: slower intervals skip polls, see createPoller).
+  poll_frequency: 900,
+};
+
+const price = (value, fallback) => {
+  const number = Number(value ?? fallback);
+  return Number.isFinite(number) && number >= 0 ? number : fallback;
 };
 
 /**
- * Merge the user config with the defaults.
+ * Merge the user config with the defaults and force the types (a form can send
+ * numbers as strings).
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
+    tariff: normalizeTariff(raw.tariff ?? DEFAULT_CONFIG.tariff),
+    price_basic: price(raw.price_basic, DEFAULT_CONFIG.price_basic),
+    price_intermediate: price(raw.price_intermediate, DEFAULT_CONFIG.price_intermediate),
+    price_excess: price(raw.price_excess, DEFAULT_CONFIG.price_excess),
+    price_dac: price(raw.price_dac, DEFAULT_CONFIG.price_dac),
+    dac_enabled: raw.dac_enabled !== false,
     poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
   };
 }
+
+/** The prices of the config, in the shape the tariff maths expects. */
+export const pricesOf = (config) => ({
+  basic: config.price_basic,
+  intermediate: config.price_intermediate,
+  excess: config.price_excess,
+  dac: config.price_dac,
+});

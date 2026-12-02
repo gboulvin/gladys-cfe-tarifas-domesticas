@@ -2,7 +2,7 @@
   "name": "gladys-cfe-tarifas-domesticas",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "CFE (tarifas domésticas) integration for Gladys Assistant: tiered domestic tariffs and DAC switch.",
   "type": "module",
   "main": "index.js",
   "scripts": {
