@@ -1,6 +1,6 @@
 # CFE (tarifas domésticas)
 
-Tarifs CFE par région et saison à paliers ; bascule en tarif DAC selon la moyenne glissante sur 12…
+CFE domestic tariffs (Mexico), tiered by region and season, with an automatic switch to DAC based on the 12-month rolling average. Delegated energy pricing, computed locally.
 
 _Intégration CFE (tarifas domésticas) pour Gladys Assistant._
 
