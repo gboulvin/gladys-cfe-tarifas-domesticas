@@ -1,6 +1,6 @@
 {
   "name": "gladys-cfe-tarifas-domesticas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "CFE (tarifas domésticas) integration for Gladys Assistant: tiered domestic tariffs and DAC switch.",
   "type": "module",
